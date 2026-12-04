@@ -1,0 +1,8 @@
+# 홈페이지는 https://www.giannaenglish.com (Cloudflare)으로 옮겼다.
+# 이 Netlify 사이트는 예전 주소로 들어온 사람을 새 주소로 넘기기만 한다.
+# 되돌리려면 이 파일을 지운다.
+[[redirects]]
+  from = "/*"
+  to = "https://www.giannaenglish.com/:splat"
+  status = 301
+  force = true
