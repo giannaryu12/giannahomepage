@@ -1,5 +1,8 @@
 {
   "name": "giannahomepage",
   "compatibility_date": "2026-06-01",
-  "assets": { "directory": "./" }
+  "assets": { "directory": "./" },
+  "routes": [
+    { "pattern": "www.giannaenglish.com", "custom_domain": true }
+  ]
 }
