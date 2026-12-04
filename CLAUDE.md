@@ -4,7 +4,7 @@
 
 | | 저장소 | 공개 | 배포 |
 |---|---|---|---|
-| 홈페이지 | `giannaryu12/giannahomepage` (이 저장소) | Public | `master` → https://www.giannaenglish.com/ (Cloudflare Workers `gianna-homepage`, 설정 `wrangler.jsonc`·`.assetsignore`). 예전 주소 gianna-english.netlify.app |
+| 홈페이지 | `giannaryu12/giannahomepage` (이 저장소) | Public | `master` → https://www.giannaenglish.com/ (Cloudflare Workers `giannahomepage`, 설정 `wrangler.jsonc`·`.assetsignore`). 예전 주소 gianna-english.netlify.app |
 | 학생관리 | `giannaryu12/gianna-student-management` | Private | `main` → https://giannaenglish.com/ (Cloudflare Workers 자동 배포) |
 
 - 학생관리(선생님 화면, 학부모 달력, 출결·성적, Apps Script) 수정 요청이 오면
