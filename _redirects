@@ -1,0 +1,13 @@
+# 학생관리(저장소 gianna-student-management)는 giannaenglish.com 에서 돈다.
+# www 주소 뒤에 /admin, /students 등을 붙여 들어오면 그쪽으로 보낸다.
+/admin       https://giannaenglish.com/admin/           302
+/admin/*     https://giannaenglish.com/admin/:splat     302
+/students    https://giannaenglish.com/students/        302
+/students/*  https://giannaenglish.com/students/:splat  302
+/student     https://giannaenglish.com/students/        302
+/student/*   https://giannaenglish.com/students/:splat  302
+/read        https://giannaenglish.com/read/            302
+/read/*      https://giannaenglish.com/read/:splat      302
+/parent      https://giannaenglish.com/parent/          302
+/parent/*    https://giannaenglish.com/parent/:splat    302
+/p/*         https://giannaenglish.com/p/:splat         302
