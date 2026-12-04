@@ -623,7 +623,10 @@
   }
   .consult-form input:focus-visible, .consult-form select:focus-visible{ outline:2px solid var(--heading); outline-offset:2px; }
   .consult-form .btn{ width:100%; align-self:end; min-height:3rem; padding:0.7rem 1.6rem; font-size:1rem; }
-  .hp{ position:absolute; left:-9999px; }
+  .consult-card{ grid-template-columns:1fr; align-content:center; text-align:center; }
+  .consult-card-title{ font-size:1.05rem; font-weight:700; color:var(--heading); }
+  .consult-card-desc{ font-size:0.9rem; color:var(--text-soft); line-height:1.6; }
+  .consult-card .btn{ display:inline-flex; align-items:center; justify-content:center; text-decoration:none; margin-top:0.3rem; }
 
   @media (max-width: 700px){
     .contact-inner{ grid-template-columns:1fr; }
@@ -862,24 +865,11 @@
           <span>카카오톡 채널 [채널명]</span>
         </div>
       </div>
-      <form class="consult-form reveal" name="consult" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="consult">
-        <p class="hp"><label>Don't fill this out: <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
-        <label for="c-name">학부모 성함
-          <input id="c-name" name="name" type="text" placeholder="성함을 입력해 주세요" required autocomplete="name">
-        </label>
-        <label for="c-grade">학생 학년
-          <select id="c-grade" name="grade">
-            <option>초등학생</option>
-            <option>중학생</option>
-            <option>고등학생</option>
-          </select>
-        </label>
-        <label for="c-phone">연락처
-          <input id="c-phone" name="phone" type="tel" placeholder="010-0000-0000" required autocomplete="tel">
-        </label>
-        <button class="btn btn-primary" type="submit">상담 신청하기</button>
-      </form>
+      <div class="consult-form consult-card reveal">
+        <p class="consult-card-title">상담 신청서</p>
+        <p class="consult-card-desc">상담 전에 아이 이야기를 먼저 들려주세요.<br>적어 주신 내용을 읽고 상담을 준비합니다.</p>
+        <a class="btn btn-primary" href="https://forms.gle/VrRYYnTTMpaBdAam8" target="_blank" rel="noopener">상담 신청하기</a>
+      </div>
     </div>
   </section>
 </main>

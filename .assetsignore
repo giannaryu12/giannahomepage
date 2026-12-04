@@ -1,0 +1,9 @@
+.git
+.github
+.assetsignore
+wrangler.jsonc
+CLAUDE.md
+README.md
+netlify.toml
+node_modules
+.wrangler
