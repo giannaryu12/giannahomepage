@@ -321,6 +321,17 @@
     color:#565f57;
   }
 
+  .slider{ position:relative; min-width:0; border-radius:10px; overflow:hidden; box-shadow:var(--shadow); }
+  .slider-track{ display:flex; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; }
+  .slider-track::-webkit-scrollbar{ display:none; }
+  .slider-track img{ flex:0 0 100%; width:100%; height:auto; aspect-ratio:3 / 2; object-fit:cover; scroll-snap-align:start; display:block; }
+  .slider-btn{ position:absolute; top:50%; transform:translateY(-50%); width:2.4rem; height:2.4rem; border:0; border-radius:50%; background:rgba(251,247,240,0.85); color:#1b4332; font-size:1.6rem; line-height:1; cursor:pointer; }
+  .slider-btn.prev{ left:0.6rem; }
+  .slider-btn.next{ right:0.6rem; }
+  .slider-dots{ position:absolute; left:0; right:0; bottom:0.5rem; display:flex; justify-content:center; gap:0.4rem; }
+  .slider-dots button{ width:0.55rem; height:0.55rem; padding:0; border:0; border-radius:50%; background:rgba(255,255,255,0.6); box-shadow:0 0 3px rgba(0,0,0,0.5); cursor:pointer; }
+  .slider-dots button[aria-current="true"]{ background:#1b4332; }
+
   @media (min-width: 701px){
     .ph-hero{ aspect-ratio:auto; height:270px; }
   }
@@ -751,7 +762,16 @@
         <h1>영어로<em>더 넓은 세상을 읽습니다</em></h1>
         <p class="hero-lede">아이가 혼자서도 영어를 읽을 수 있게 가르칩니다</p>
       </div>
-      <div class="ph ph-hero" role="img" aria-label="수업 공간 또는 원서 책장 사진 자리">[수업 공간 또는 원서 책장 사진]</div>
+      <div class="slider" id="heroSlider" role="region" aria-roledescription="carousel" aria-label="수업 사진">
+        <div class="slider-track">
+          <img src="assets/class-elementary.webp" width="1152" height="864" alt="초등 원서 읽기 수업">
+          <img src="assets/class-middle.webp" width="1152" height="864" alt="중등 내신 대비 수업">
+          <img src="assets/class-high.webp" width="1152" height="864" alt="고등 수능·내신 대비 수업">
+        </div>
+        <button class="slider-btn prev" type="button" aria-label="이전 사진">‹</button>
+        <button class="slider-btn next" type="button" aria-label="다음 사진">›</button>
+        <div class="slider-dots"></div>
+      </div>
     </div>
   </section>
 
@@ -933,6 +953,39 @@
       });
     }, { threshold: 0.15 });
     items.forEach(function(el){ io.observe(el); });
+  })();
+
+  (function(){
+    var box = document.getElementById('heroSlider');
+    var track = box.querySelector('.slider-track');
+    var dotBox = box.querySelector('.slider-dots');
+    var count = track.children.length;
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var timer;
+    function current(){ return Math.round(track.scrollLeft / track.clientWidth); }
+    function go(i){
+      track.scrollTo({ left: ((i + count) % count) * track.clientWidth, behavior: still ? 'auto' : 'smooth' });
+    }
+    for(var i = 0; i < count; i++){
+      var d = document.createElement('button');
+      d.type = 'button';
+      d.setAttribute('aria-label', (i + 1) + '번째 사진');
+      d.addEventListener('click', go.bind(null, i));
+      dotBox.appendChild(d);
+    }
+    function mark(){
+      var now = current();
+      Array.prototype.forEach.call(dotBox.children, function(d, i){ d.setAttribute('aria-current', i === now); });
+    }
+    function stop(){ clearInterval(timer); }
+    function start(){ stop(); if(!still){ timer = setInterval(function(){ go(current() + 1); }, 5000); } }
+    box.querySelector('.prev').addEventListener('click', function(){ go(current() - 1); start(); });
+    box.querySelector('.next').addEventListener('click', function(){ go(current() + 1); start(); });
+    track.addEventListener('scroll', mark, { passive: true });
+    box.addEventListener('mouseenter', stop);
+    box.addEventListener('mouseleave', start);
+    mark();
+    start();
   })();
 </script>
 </body>
